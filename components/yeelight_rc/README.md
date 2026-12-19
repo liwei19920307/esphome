@@ -18,7 +18,7 @@ yeelight_rc:
   bindkey: !secret yeelight_rc_bindkey
 ```
 
-`bindkey` 为 **24 位十六进制**（12 字节），可用任意能读 GATT 的工具在配对模式读取；也可参考 [xiaomi-mesh `mac_pair_yee_rc.py`](https://github.com/liwei19920307/xiaomi-mesh)（若该脚本已公开）。
+`bindkey` 为 **24 位十六进制**（12 字节），在遥控配对模式（OFF+M 慢闪）下用本机蓝牙 GATT 读取一次即可。
 
 可选：为某键自定义名称
 
