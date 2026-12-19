@@ -41,6 +41,19 @@ yeelight_rc_bindkey: "3e369268724e823bb4a10464"
 
 设备 YAML 见 [README.md](README.md)。OTA/刷机后按任意键，串口日志应出现 `已识别遥控器`。
 
+### 多台遥控
+
+每台分别进入配对模式，**逐台**运行 `get_bindkey.py`（一次只放一台在慢闪，避免扫到多台混在一起）。在 `secrets.yaml` 里用不同名字保存，例如：
+
+```yaml
+yeelight_rc_mac_living: "..."
+yeelight_rc_bindkey_living: "..."
+yeelight_rc_mac_bedroom: "..."
+yeelight_rc_bindkey_bedroom: "..."
+```
+
+YAML 里用列表配置多条 `yeelight_rc`，见 [README.md § 多台遥控](README.md#多台遥控multiconf)。
+
 ## 常见问题
 
 | 现象 | 处理 |

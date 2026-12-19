@@ -26,7 +26,7 @@ external_components:
 
 | 组件 | 说明 |
 |------|------|
-| [yeelight_rc](components/yeelight_rc/README.md) | Yeelight YLYK01YL（`yee-rc`）六键遥控；配对见 [PAIRING.md](components/yeelight_rc/PAIRING.md)，脚本 `components/yeelight_rc/tools/get_bindkey.py` |
+| [yeelight_rc](components/yeelight_rc/README.md) | Yeelight YLYK01YL（`yee-rc`）六键遥控，**支持多台**；配对 [PAIRING.md](components/yeelight_rc/PAIRING.md)，脚本 [get_bindkey.py](components/yeelight_rc/tools/get_bindkey.py)，示例 [two-remotes.yaml](examples/yeelight_rc/two-remotes.yaml) |
 
 ## 示例配置
 

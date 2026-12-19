@@ -1,0 +1,48 @@
+# 单颗 ESP 绑两台 Yeelight 遥控（须都在本机射频范围内）
+# secrets: wifi_* , yeelight_rc_mac_living/bindkey_living , yeelight_rc_mac_bedroom/bindkey_bedroom
+
+substitutions:
+  name: esp-two-yee-rc
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: true
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: github://liwei19920307/esphome@main
+    components: [yeelight_rc]
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+logger:
+ota:
+  platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+yeelight_rc:
+  - id: rc_living
+    mac_address: !secret yeelight_rc_mac_living
+    bindkey: !secret yeelight_rc_bindkey_living
+    button_on:
+      name: "客厅遥控 ON"
+    button_off:
+      name: "客厅遥控 OFF"
+
+  - id: rc_bedroom
+    mac_address: !secret yeelight_rc_mac_bedroom
+    bindkey: !secret yeelight_rc_bindkey_bedroom
+    button_on:
+      name: "卧室遥控 ON"
+    button_off:
+      name: "卧室遥控 OFF"
