@@ -1,0 +1,42 @@
+# Yeelight 遥控 + HA 蓝牙代理（ESP32-C3 示例）
+# secrets.yaml: wifi_* , yeelight_rc_mac , yeelight_rc_bindkey
+
+substitutions:
+  name: esp-ble-remote
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: true
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: github://liwei19920307/esphome-diy@main
+    components: [yeelight_rc]
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+logger:
+ota:
+  platform: esphome
+
+esp32_ble:
+  max_connections: 6
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+bluetooth_proxy:
+  active: true
+  connection_slots: 6
+
+yeelight_rc:
+  mac_address: !secret yeelight_rc_mac
+  bindkey: !secret yeelight_rc_bindkey

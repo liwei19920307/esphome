@@ -1,0 +1,38 @@
+# esphome-diy
+
+自用 **ESPHome 外部组件**集合，每个子目录在 `components/` 下，可直接被 `external_components` 引用。
+
+## 引用方式（GitHub）
+
+```yaml
+external_components:
+  - source: github://liwei19920307/esphome-diy@main
+    components: [yeelight_rc]
+```
+
+本地开发（clone 本仓库后）：
+
+```yaml
+external_components:
+  - source:
+      type: local
+      path: /path/to/esphome-diy/components
+    components: [yeelight_rc]
+```
+
+> 仓库内布局为 `components/<插件名>/`。
+
+## 组件列表
+
+| 组件 | 说明 |
+|------|------|
+| [yeelight_rc](components/yeelight_rc/README.md) | Yeelight YLYK01YL（`yee-rc`）六键遥控，MiBeacon 解密 + 6 路 `event` |
+
+## 示例配置
+
+见 [examples/yeelight_rc/](examples/yeelight_rc/)。
+
+## 要求
+
+- ESPHome **2024.x / 2026.x**（需 `ble_device_base`、`event`、`xiaomi_ble`）
+- ESP32 + **esp-idf** 蓝牙栈（与 `bluetooth_proxy` 可同时使用）
