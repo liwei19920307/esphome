@@ -26,7 +26,7 @@ external_components:
 
 | 组件 | 说明 |
 |------|------|
-| [yeelight_rc](components/yeelight_rc/README.md) | Yeelight YLYK01YL（`yee-rc`）六键遥控，MiBeacon 解密 + 6 路 `event` |
+| [yeelight_rc](components/yeelight_rc/README.md) | Yeelight YLYK01YL（`yee-rc`）六键遥控；配对见 [PAIRING.md](components/yeelight_rc/PAIRING.md)，脚本 `components/yeelight_rc/tools/get_bindkey.py` |
 
 ## 示例配置
 

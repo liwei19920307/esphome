@@ -2,6 +2,8 @@
 
 在 ESP32 上被动监听 **Yeelight YLYK01YL**（广播名 `yee-rc`）。配置 **身份 MAC** + **12 字节 beacon key** 后解密按键，自动注册 6 个 Home Assistant `event` 实体（经 ESP `api` 同步）。
 
+**首次使用请先读 [PAIRING.md](PAIRING.md)**：用 `tools/get_bindkey.py` 在本机蓝牙上读出密钥。
+
 ## 安装
 
 ```yaml
@@ -18,7 +20,12 @@ yeelight_rc:
   bindkey: !secret yeelight_rc_bindkey
 ```
 
-`bindkey` 为 **24 位十六进制**（12 字节），在遥控配对模式（OFF+M 慢闪）下用本机蓝牙 GATT 读取一次即可。
+`bindkey` 为 **24 位十六进制**（12 字节）。获取方式：
+
+```bash
+pip install -r components/yeelight_rc/tools/requirements.txt
+python components/yeelight_rc/tools/get_bindkey.py
+```
 
 可选：为某键自定义名称
 
