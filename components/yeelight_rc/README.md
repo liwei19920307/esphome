@@ -6,7 +6,7 @@
 
 ```yaml
 external_components:
-  - source: github://liwei19920307/esphome-diy@main
+  - source: github://liwei19920307/esphome@main
     components: [yeelight_rc]
 
 esp32_ble_tracker:

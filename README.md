@@ -1,4 +1,4 @@
-# esphome-diy
+# esphome
 
 自用 **ESPHome 外部组件**集合，每个子目录在 `components/` 下，可直接被 `external_components` 引用。
 
@@ -6,7 +6,7 @@
 
 ```yaml
 external_components:
-  - source: github://liwei19920307/esphome-diy@main
+  - source: github://liwei19920307/esphome@main
     components: [yeelight_rc]
 ```
 
@@ -16,7 +16,7 @@ external_components:
 external_components:
   - source:
       type: local
-      path: /path/to/esphome-diy/components
+      path: /path/to/esphome/components
     components: [yeelight_rc]
 ```
 
