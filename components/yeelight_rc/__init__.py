@@ -74,7 +74,28 @@ CONFIG_SCHEMA = cv.All(
 )
 
 
+def _xiaomi_decrypt_v2() -> bool:
+    """Match xiaomi_ble header: buffer API added in newer ESPHome builds."""
+    import esphome
+    from pathlib import Path
+
+    header = (
+        Path(esphome.__file__).resolve().parent
+        / "components"
+        / "xiaomi_ble"
+        / "xiaomi_ble.h"
+    )
+    try:
+        text = header.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "size_t size" in text and "uint8_t *raw" in text
+
+
 async def to_code(config: ConfigType) -> None:
+    if _xiaomi_decrypt_v2():
+        cg.add_define("YEELIGHT_RC_XIAOMI_DECRYPT_V2")
+
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
     await ble_device_base.register_ble_device(var, config)

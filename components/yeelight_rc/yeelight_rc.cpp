@@ -1,5 +1,6 @@
 #include "yeelight_rc.h"
 
+#include "esphome/components/event/event.h"
 #include "esphome/components/xiaomi_ble/xiaomi_ble.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
@@ -13,6 +14,14 @@ namespace esphome::yeelight_rc {
 static const char *const TAG = "yeelight_rc";
 
 static const char *const BUTTON_NAMES[6] = {"on", "off", "brightness", "plus", "M", "min"};
+
+static bool yeelight_rc_decrypt_payload(std::vector<uint8_t> &payload, const uint8_t *bindkey, uint64_t address) {
+#ifdef YEELIGHT_RC_XIAOMI_DECRYPT_V2
+  return xiaomi_ble::decrypt_xiaomi_payload(payload.data(), payload.size(), bindkey, address);
+#else
+  return xiaomi_ble::decrypt_xiaomi_payload(payload, bindkey, address);
+#endif
+}
 
 static const char *press_type_name(uint8_t press_type) {
   switch (press_type) {
@@ -60,7 +69,7 @@ void YeelightRcRemote::dump_config() {
   ESP_LOGCONFIG(TAG, "Yeelight YLYK01YL — 监听广播名 yee-rc，身份 MAC %s", mac_buf);
   for (uint8_t i = 0; i < 6; i++) {
     if (this->buttons_[i] != nullptr) {
-      ESP_LOGCONFIG(TAG, "  按键 %s: %s", BUTTON_NAMES[i], this->buttons_[i]->get_name().c_str());
+      LOG_EVENT("  ", BUTTON_NAMES[i], this->buttons_[i]);
     }
   }
 }
@@ -110,7 +119,7 @@ bool YeelightRcRemote::parse_fe95_(const ble_device_base::ServiceData &service_d
   std::vector<uint8_t> payload = raw;
   const bool encrypted = payload[0] & 0x08;
   if (encrypted) {
-    if (!xiaomi_ble::decrypt_xiaomi_payload(payload, this->bindkey_, this->identity_address_)) {
+    if (!yeelight_rc_decrypt_payload(payload, this->bindkey_, this->identity_address_)) {
       ESP_LOGW(TAG, "MiBeacon 解密失败，请检查 bindkey 是否为该 MAC 的 12 字节 beacon key");
       return false;
     }
